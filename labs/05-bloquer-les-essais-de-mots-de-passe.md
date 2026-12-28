@@ -4,7 +4,7 @@
 
 Un robot peut essayer des milliers de mots de passe. Tu fixes une longueur minimale et un blocage après cinq erreurs.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ldap/lab-5/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-openldap/lab-5/)
 
 Durée : 30 min. Avant : Lab 4
 
@@ -115,7 +115,7 @@ Oui : il lui suffit de se tromper cinq fois sur chaque compte pour bloquer toute
 
 <details><summary>Un attaquant essaie un seul mot de passe sur chaque compte. La politique le voit-elle ?</summary>
 
-Non, aucun compte n’atteint cinq erreurs. Il faut regarder l’ensemble : c’est le sujet d’un [lab d’enquête](https://jorel-labs.github.io/inside-iam/enquete/).
+Non, aucun compte n’atteint cinq erreurs. Il faut regarder l’ensemble : c’est le sujet d’un [lab d’enquête](https://jorel-labs.github.io/inside-iam-enquetes/).
 
 </details>
 

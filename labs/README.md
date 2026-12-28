@@ -2,8 +2,6 @@
 
 6 labs guidés sur l’annuaire : chercher, modifier, limiter une appli, chiffrer, bloquer les essais de mots de passe, puis réparer une vieille configuration.
 
-Version à cocher, avec chronomètre : https://jorel-labs.github.io/inside-iam/ldap/
-
 ## Lire et écrire
 
 - [Lab 0 : Préparer l’atelier](00-preparer-l-atelier.md), 10 min

@@ -6,7 +6,7 @@
 
 [![Ouvrir dans GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jorel-labs/inside-iam-openldap)
 
-**[Suivre les labs sur le site](https://jorel-labs.github.io/inside-iam/ldap/)**, avec les cases à cocher, le chronomètre et l’attestation.
+**[Suivre les labs sur le site](https://jorel-labs.github.io/inside-iam-openldap/)**, avec les cases à cocher et le chronomètre.
 
 ## Démarrer
 

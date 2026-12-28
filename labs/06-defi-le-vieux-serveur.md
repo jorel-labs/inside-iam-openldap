@@ -4,7 +4,7 @@
 
 Tu reprends l’annuaire d’un collègue parti. Personne ne sait comment il est réglé. Trouve les défauts, corrige-les, et ne casse pas les imprimantes.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ldap/lab-6/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-openldap/lab-6/)
 
 Durée : 60 min
 

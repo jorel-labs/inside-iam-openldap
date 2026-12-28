@@ -2,7 +2,7 @@
 
 Démarrer un petit annuaire rien que pour toi, et apprendre à lire une adresse LDAP.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ldap/lab-0/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-openldap/lab-0/)
 
 Durée : 10 min
 

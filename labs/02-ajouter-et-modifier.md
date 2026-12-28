@@ -4,7 +4,7 @@
 
 Lina arrive aux Achats, et Omar passe au Support.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ldap/lab-2/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-openldap/lab-2/)
 
 Durée : 30 min. Avant : Lab 1
 
@@ -102,7 +102,7 @@ Ce format s’appelle LDIF. Une ligne vide sépare deux fiches.
 
 <details><summary>Omar est passé au Support. Qu’as-tu oublié ?</summary>
 
-Ses groupes. Il est toujours dans `achats`, avec les droits qui vont avec. Changer le service sur la fiche ne change aucun droit : c’est le travail d’un outil comme midPoint, dans les [labs IGA](https://jorel-labs.github.io/inside-iam/iga/).
+Ses groupes. Il est toujours dans `achats`, avec les droits qui vont avec. Changer le service sur la fiche ne change aucun droit : c’est le travail d’un outil comme midPoint, dans les [labs IGA](https://jorel-labs.github.io/inside-iam-midpoint/).
 
 </details>
 

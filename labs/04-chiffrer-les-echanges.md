@@ -4,7 +4,7 @@
 
 Aujourd’hui, les mots de passe passent en clair sur le réseau. Tu crées un certificat et tu refuses les connexions non chiffrées.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ldap/lab-4/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-openldap/lab-4/)
 
 Durée : 40 min. Avant : Lab 3
 

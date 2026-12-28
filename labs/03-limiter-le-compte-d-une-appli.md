@@ -4,7 +4,7 @@
 
 L’appli Achats doit lire les noms et les mails. Elle demande un compte. Tu lui donnes cela, et rien de plus.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ldap/lab-3/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-openldap/lab-3/)
 
 Durée : 35 min. Avant : Lab 2
 

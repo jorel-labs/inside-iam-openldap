@@ -4,7 +4,7 @@
 
 Le support te demande qui n’a pas d’adresse mail à la compta. Tu réponds avec une seule commande.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ldap/lab-1/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-openldap/lab-1/)
 
 Durée : 25 min
 
