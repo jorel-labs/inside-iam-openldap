@@ -1,0 +1,182 @@
+dn: dc=atelier,dc=example
+objectClass: dcObject
+objectClass: organization
+dc: atelier
+o: Atelier annuaire
+
+dn: ou=personnes,dc=atelier,dc=example
+objectClass: organizationalUnit
+ou: personnes
+
+dn: ou=groupes,dc=atelier,dc=example
+objectClass: organizationalUnit
+ou: groupes
+
+dn: ou=services,dc=atelier,dc=example
+objectClass: organizationalUnit
+ou: services
+
+dn: uid=awa,ou=personnes,dc=atelier,dc=example
+objectClass: inetOrgPerson
+memberOf: cn=compta,ou=groupes,dc=atelier,dc=example
+uid: awa
+cn: Awa Exemple
+givenName: Awa
+sn: Exemple
+employeeNumber: 2001
+telephoneNumber: +33 1 99 00 00 10
+departmentNumber: Compta
+mail: awa@atelier.example
+userPassword: {SSHA}6qPfG6qasiDY7j4nC3GNgKeZ/sNzugFJ
+
+dn: uid=salma,ou=personnes,dc=atelier,dc=example
+objectClass: inetOrgPerson
+memberOf: cn=compta,ou=groupes,dc=atelier,dc=example
+memberOf: cn=validation-paiements,ou=groupes,dc=atelier,dc=example
+uid: salma
+cn: Salma Exemple
+givenName: Salma
+sn: Exemple
+employeeNumber: 2002
+telephoneNumber: +33 1 99 00 00 11
+departmentNumber: Compta
+mail: salma@atelier.example
+userPassword: {SSHA}Pkb2r0woddO5pEQwsYiAPYstZZAEauUj
+
+dn: uid=victor,ou=personnes,dc=atelier,dc=example
+objectClass: inetOrgPerson
+memberOf: cn=compta,ou=groupes,dc=atelier,dc=example
+memberOf: cn=validation-paiements,ou=groupes,dc=atelier,dc=example
+uid: victor
+cn: Victor Exemple
+givenName: Victor
+sn: Exemple
+employeeNumber: 2003
+telephoneNumber: +33 1 99 00 00 12
+departmentNumber: Compta
+mail: victor@atelier.example
+userPassword: {SSHA}eMpzMyEbJjXeKWtLT0zxcB8AWOHIMY/X
+
+dn: uid=nora,ou=personnes,dc=atelier,dc=example
+objectClass: inetOrgPerson
+memberOf: cn=compta,ou=groupes,dc=atelier,dc=example
+uid: nora
+cn: Nora Exemple
+givenName: Nora
+sn: Exemple
+employeeNumber: 2004
+telephoneNumber: +33 1 99 00 00 13
+departmentNumber: Compta
+userPassword: {SSHA}/GoqOaXaAE3DQszg8HKTHKDQPtg2UUu0
+
+dn: uid=elias,ou=personnes,dc=atelier,dc=example
+objectClass: inetOrgPerson
+memberOf: cn=compta,ou=groupes,dc=atelier,dc=example
+uid: elias
+cn: Elias Exemple
+givenName: Elias
+sn: Exemple
+employeeNumber: 2005
+telephoneNumber: +33 1 99 00 00 14
+departmentNumber: Compta
+userPassword: {SSHA}sRo2KVgBDy01wMQwF9g/s8wp0wlLZGIQ
+
+dn: uid=karim,ou=personnes,dc=atelier,dc=example
+objectClass: inetOrgPerson
+memberOf: cn=informatique,ou=groupes,dc=atelier,dc=example
+uid: karim
+cn: Karim Exemple
+givenName: Karim
+sn: Exemple
+employeeNumber: 2006
+telephoneNumber: +33 1 99 00 00 15
+departmentNumber: Informatique
+mail: karim@atelier.example
+userPassword: {SSHA}HmcIBcpZkUmOUbokwYZtTxwwg+eS4g43
+
+dn: uid=ines,ou=personnes,dc=atelier,dc=example
+objectClass: inetOrgPerson
+memberOf: cn=rh,ou=groupes,dc=atelier,dc=example
+uid: ines
+cn: Ines Exemple
+givenName: Ines
+sn: Exemple
+employeeNumber: 2007
+telephoneNumber: +33 1 99 00 00 16
+departmentNumber: RH
+mail: ines@atelier.example
+userPassword: {SSHA}q/R7VC6ILs3bptq/OJExAFsqZ5lALwqQ
+
+dn: uid=nadia,ou=personnes,dc=atelier,dc=example
+objectClass: inetOrgPerson
+memberOf: cn=support,ou=groupes,dc=atelier,dc=example
+uid: nadia
+cn: Nadia Exemple
+givenName: Nadia
+sn: Exemple
+employeeNumber: 2008
+telephoneNumber: +33 1 99 00 00 17
+departmentNumber: Support
+mail: nadia@atelier.example
+userPassword: {SSHA}Ighq4trj1MKObQ46/TTwX5j11Wj0CwY7
+
+dn: uid=hugo,ou=personnes,dc=atelier,dc=example
+objectClass: inetOrgPerson
+memberOf: cn=support,ou=groupes,dc=atelier,dc=example
+uid: hugo
+cn: Hugo Exemple
+givenName: Hugo
+sn: Exemple
+employeeNumber: 2009
+telephoneNumber: +33 1 99 00 00 18
+departmentNumber: Support
+userPassword: {SSHA}MoG2iSYPfeEYRPj/lNRciN812IeI1Gps
+
+dn: uid=omar,ou=personnes,dc=atelier,dc=example
+objectClass: inetOrgPerson
+memberOf: cn=achats,ou=groupes,dc=atelier,dc=example
+uid: omar
+cn: Omar Exemple
+givenName: Omar
+sn: Exemple
+employeeNumber: 2010
+telephoneNumber: +33 1 99 00 00 19
+departmentNumber: Achats
+mail: omar@atelier.example
+userPassword: {SSHA}Y9AP0DkCOfJaveO2wiukQawPvIgDmiGD
+
+dn: cn=compta,ou=groupes,dc=atelier,dc=example
+objectClass: groupOfNames
+cn: compta
+member: uid=awa,ou=personnes,dc=atelier,dc=example
+member: uid=salma,ou=personnes,dc=atelier,dc=example
+member: uid=victor,ou=personnes,dc=atelier,dc=example
+member: uid=nora,ou=personnes,dc=atelier,dc=example
+member: uid=elias,ou=personnes,dc=atelier,dc=example
+
+dn: cn=informatique,ou=groupes,dc=atelier,dc=example
+objectClass: groupOfNames
+cn: informatique
+member: uid=karim,ou=personnes,dc=atelier,dc=example
+
+dn: cn=rh,ou=groupes,dc=atelier,dc=example
+objectClass: groupOfNames
+cn: rh
+member: uid=ines,ou=personnes,dc=atelier,dc=example
+
+dn: cn=support,ou=groupes,dc=atelier,dc=example
+objectClass: groupOfNames
+cn: support
+member: uid=nadia,ou=personnes,dc=atelier,dc=example
+member: uid=hugo,ou=personnes,dc=atelier,dc=example
+
+dn: cn=achats,ou=groupes,dc=atelier,dc=example
+objectClass: groupOfNames
+cn: achats
+member: uid=omar,ou=personnes,dc=atelier,dc=example
+
+dn: cn=validation-paiements,ou=groupes,dc=atelier,dc=example
+objectClass: groupOfNames
+cn: validation-paiements
+member: uid=victor,ou=personnes,dc=atelier,dc=example
+member: uid=salma,ou=personnes,dc=atelier,dc=example

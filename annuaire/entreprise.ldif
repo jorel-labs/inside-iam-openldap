@@ -1,0 +1,120 @@
+dn: dc=entreprise,dc=example
+objectClass: dcObject
+objectClass: organization
+dc: entreprise
+o: Entreprise d'Awa
+
+dn: ou=personnes,dc=entreprise,dc=example
+objectClass: organizationalUnit
+ou: personnes
+
+dn: ou=groupes,dc=entreprise,dc=example
+objectClass: organizationalUnit
+ou: groupes
+
+dn: ou=services,dc=entreprise,dc=example
+objectClass: organizationalUnit
+ou: services
+
+dn: cn=keycloak,ou=services,dc=entreprise,dc=example
+objectClass: organizationalRole
+objectClass: simpleSecurityObject
+cn: keycloak
+userPassword: lecture-labo
+
+dn: cn=midpoint,ou=services,dc=entreprise,dc=example
+objectClass: organizationalRole
+objectClass: simpleSecurityObject
+cn: midpoint
+userPassword: ecriture-labo
+
+dn: uid=salma,ou=personnes,dc=entreprise,dc=example
+objectClass: inetOrgPerson
+uid: salma
+cn: Salma Exemple
+givenName: Salma
+sn: Exemple
+mail: salma@entreprise.example
+departmentNumber: Compta
+userPassword: salma-labo
+memberOf: cn=paie,ou=groupes,dc=entreprise,dc=example
+
+dn: uid=ines,ou=personnes,dc=entreprise,dc=example
+objectClass: inetOrgPerson
+uid: ines
+cn: Ines Exemple
+givenName: Ines
+sn: Exemple
+mail: ines@entreprise.example
+departmentNumber: RH
+userPassword: ines-labo
+memberOf: cn=siege,ou=groupes,dc=entreprise,dc=example
+memberOf: cn=paie,ou=groupes,dc=entreprise,dc=example
+
+dn: uid=victor,ou=personnes,dc=entreprise,dc=example
+objectClass: inetOrgPerson
+uid: victor
+cn: Victor Exemple
+givenName: Victor
+sn: Exemple
+mail: victor@entreprise.example
+departmentNumber: Direction
+userPassword: victor-labo
+memberOf: cn=siege,ou=groupes,dc=entreprise,dc=example
+
+dn: uid=paul,ou=personnes,dc=entreprise,dc=example
+objectClass: inetOrgPerson
+uid: paul
+cn: Paul Exemple
+givenName: Paul
+sn: Exemple
+mail: paul@entreprise.example
+departmentNumber: Compta
+userPassword: paul-labo
+
+dn: cn=siege,ou=groupes,dc=entreprise,dc=example
+objectClass: groupOfNames
+cn: siege
+member: uid=ines,ou=personnes,dc=entreprise,dc=example
+member: uid=victor,ou=personnes,dc=entreprise,dc=example
+
+dn: cn=paie,ou=groupes,dc=entreprise,dc=example
+objectClass: groupOfNames
+cn: paie
+member: uid=salma,ou=personnes,dc=entreprise,dc=example
+member: uid=ines,ou=personnes,dc=entreprise,dc=example
+
+dn: cn=compta,ou=groupes,dc=entreprise,dc=example
+objectClass: groupOfNames
+cn: compta
+member: cn=vide,dc=entreprise,dc=example
+
+dn: cn=informatique,ou=groupes,dc=entreprise,dc=example
+objectClass: groupOfNames
+cn: informatique
+member: cn=vide,dc=entreprise,dc=example
+
+dn: cn=direction,ou=groupes,dc=entreprise,dc=example
+objectClass: groupOfNames
+cn: direction
+member: cn=vide,dc=entreprise,dc=example
+
+dn: cn=rh,ou=groupes,dc=entreprise,dc=example
+objectClass: groupOfNames
+cn: rh
+member: cn=vide,dc=entreprise,dc=example
+
+dn: cn=support,ou=groupes,dc=entreprise,dc=example
+objectClass: groupOfNames
+cn: support
+member: cn=vide,dc=entreprise,dc=example
+
+dn: cn=fournisseurs-creation,ou=groupes,dc=entreprise,dc=example
+objectClass: groupOfNames
+cn: fournisseurs-creation
+member: cn=vide,dc=entreprise,dc=example
+
+dn: cn=factures-paiement,ou=groupes,dc=entreprise,dc=example
+objectClass: groupOfNames
+cn: factures-paiement
+member: cn=vide,dc=entreprise,dc=example

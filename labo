@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Usage : ./labo demarrer | ldap demarrer | ldap 1 | reparer | arreter | zero
+set -euo pipefail
+cd "$(dirname "$0")"
+if [ -n "${CODESPACE_NAME:-}" ]; then
+  d="${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
+  export URL_KEYCLOAK="https://${CODESPACE_NAME}-8080.${d}" URL_APPLI="https://${CODESPACE_NAME}-3000.${d}" URL_BASTION="https://${CODESPACE_NAME}-8085.${d}" URL_MIDPOINT="https://${CODESPACE_NAME}-8090.${d}" URL_FORGE="https://${CODESPACE_NAME}-8086.${d}" URL_GLPI="https://${CODESPACE_NAME}-8095.${d}"
+fi
+P=$(sed -n 's/^name: //p' docker-compose.yml)
+outil() { docker compose exec -T appli node outils.mjs "$@"; }
+case "${1:-}" in
+  demarrer) docker compose up -d --build; echo "Démarrage de Keycloak, patiente…"; outil attendre ;;
+  ldap)
+    A="docker compose exec -T annuaire-atelier"
+    attend() { for _ in $(seq 20); do $A ldapwhoami -x >/dev/null 2>&1 && return 0; sleep 1; done; echo "L'annuaire ne répond pas. Lance : docker compose --profile ldap logs annuaire-atelier"; return 1; }
+    case "${2:-}" in
+      demarrer) mkdir -p ldap/travail/tls; [ -f ldap/travail/slapd.conf ] || cp ldap/modele/slapd.conf ldap/travail/
+        docker compose --profile ldap up -d --build annuaire-atelier; attend && echo "Annuaire de l'atelier prêt. Pour y travailler : ./labo ldap terminal" ;;
+      terminal) docker compose exec annuaire-atelier bash ;;
+      recharger) if m=$($A slaptest -u -f slapd.conf 2>&1); then docker compose restart -t 2 annuaire-atelier >/dev/null 2>&1; attend && echo "Configuration rechargée."; else echo "Erreur dans slapd.conf, rien n'a changé :"; echo "$m"; exit 1; fi ;;
+      abimer|neuf) m=slapd; [ "$2" = abimer ] && m=abime; cat ldap/modele/$m.conf > ldap/travail/slapd.conf; touch ldap/travail/.neuf
+        docker compose restart -t 2 annuaire-atelier >/dev/null 2>&1; attend
+        if [ "$2" = abimer ]; then $A ldapmodify -x -D cn=admin,dc=atelier,dc=example -w atelier-labo -f /ldap/modele/abime.ldif >/dev/null && echo "La vieille configuration est en place. À toi de jouer."; else echo "Annuaire remis à neuf."; fi ;;
+      arreter) docker compose --profile ldap stop annuaire-atelier ;;
+      [1-6]) $A bash /ldap/outils/verifier.sh "$2" "${3:-}" ;;
+      *) echo "Usage : ./labo ldap demarrer | terminal | recharger | 1 à 6 | abimer | neuf | arreter"; exit 1 ;;
+    esac ;;
+  reparer) outil reparer ;;
+  secret)
+    [[ "${2:-}" =~ ^[A-Za-z0-9._-]{8,}$ ]] || { echo "Donne le secret copié dans Keycloak : ./labo secret VALEUR"; exit 1; }
+    echo "CLIENT_SECRET=$2" > .env; docker compose up -d appli; outil attendre; echo "L'appli utilise le nouveau secret." ;;
+  arreter) docker compose --profile annuaire --profile pam --profile iga --profile ldap --profile ad --profile tickets --profile integration --profile migration stop ;;
+  zero) rm -f .env integration/{fiche.txt,forge.env,exceptions.txt} migration/{inventaire.csv,sauvegarde.json,fermeture.md}; for x in tickets/regles.csv rh/salaries.csv iga/rh/salaries.csv; do m=${x%/*}/modele.csv; [ ! -f $m ] || cp $m $x; done; docker compose --profile annuaire --profile pam --profile iga --profile ldap --profile ad --profile tickets --profile integration --profile migration down -v; docker compose up -d --build; outil attendre ;;
+  *) sed -n 2p "$0"; exit 1 ;;
+esac

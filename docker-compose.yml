@@ -1,0 +1,61 @@
+# Tous les mots de passe de ce fichier sont fictifs et réservés au labo.
+name: inside-iam-openldap
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin-labo
+      KC_HOSTNAME: ${URL_KEYCLOAK:-http://localhost:8080}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: 'true'
+      KC_PROXY_HEADERS: xforwarded
+      KC_HTTP_ENABLED: 'true'
+      KC_HTTP_HOST: 0.0.0.0
+      URL_APPLI: ${URL_APPLI:-http://localhost:3000}
+    volumes:
+    - ./keycloak:/opt/keycloak/data/import:ro
+    ports:
+    - 127.0.0.1:8080:8080
+  appli:
+    build: ./appli
+    environment:
+      URL_KEYCLOAK: ${URL_KEYCLOAK:-http://localhost:8080}
+      URL_KEYCLOAK_INTERNE: http://keycloak:8080
+      URL_APPLI: ${URL_APPLI:-http://localhost:3000}
+      CLIENT_ID: appli-achats
+      CLIENT_SECRET: ${CLIENT_SECRET:-secret-labo-achats}
+      JETON_SCIM: jeton-scim-labo
+      URL_BASTION: http://bastion:8080
+      URL_BASTION_PUBLIC: ${URL_BASTION:-http://localhost:8085}
+      URL_COFFRE: http://coffre:8200
+      URL_MIDPOINT: http://midpoint:8080/midpoint
+      URL_MIDPOINT_PUBLIC: ${URL_MIDPOINT:-http://localhost:8090}/midpoint/
+      URL_FORGE_INTERNE: http://forge:3000
+      URL_FORGE: ${URL_FORGE:-http://localhost:8086}
+      URL_GLPI: http://glpi
+      URL_GLPI_PUBLIC: ${URL_GLPI:-http://localhost:8095}
+      ADMIN_KEYCLOAK: admin
+      ADMIN_KEYCLOAK_MDP: admin-labo
+    ports:
+    - 127.0.0.1:3000:3000
+    depends_on:
+    - keycloak
+  annuaire-atelier:
+    build: ./annuaire
+    profiles:
+    - ldap
+    hostname: annuaire-atelier
+    working_dir: /ldap/travail
+    command:
+    - sh
+    - /ldap/outils/demarrer.sh
+    environment:
+      LDAPURI: ldap://annuaire-atelier
+      LDAPBASE: dc=atelier,dc=example
+      LDAPTLS_CACERT: /ldap/travail/tls/autorite.pem
+    volumes:
+    - ./ldap:/ldap
+    - atelier-donnees:/var/lib/atelier
+volumes:
+  atelier-donnees:

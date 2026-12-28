@@ -1,0 +1,12 @@
+dn: cn=imprimantes,ou=services,dc=atelier,dc=example
+changetype: add
+objectClass: organizationalRole
+objectClass: simpleSecurityObject
+cn: imprimantes
+description: Carnet d'adresses des imprimantes. A besoin de lire les noms et les mails, rien d'autre.
+userPassword: imprimantes-labo
+
+dn: uid=elias,ou=personnes,dc=atelier,dc=example
+changetype: modify
+replace: userPassword
+userPassword: elias-labo
